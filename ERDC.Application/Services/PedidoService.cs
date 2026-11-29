@@ -18,6 +18,7 @@ namespace ERDC.Application.Services
             _context = context;
         }
 
+        // Método exacto del Diagrama de Clases UML (+VerificarDisponibilidad(): Task<bool>)
         public async Task<bool> VerificarDisponibilidad(List<ItemCarritoDto> items)
         {
             if (items == null || !items.Any())
@@ -25,31 +26,35 @@ namespace ERDC.Application.Services
 
             foreach (var item in items)
             {
-                var inventario = await _context.Inventarios
-                    .FirstOrDefaultAsync(i => i.IdProducto == item.IdProducto);
+                var producto = await _context.Productos
+                    .Include(p => p.Inventario)
+                    .FirstOrDefaultAsync(p => p.IdProducto == item.IdProducto);
 
-                if (inventario == null || inventario.Stock < item.Cantidad || item.Cantidad <= 0)
+                if (producto == null || producto.Inventario == null || producto.Inventario.Stock < item.Cantidad || item.Cantidad <= 0)
+                {
                     return false;
+                }
             }
             return true;
         }
 
+        // Método exacto del Diagrama de Clases UML (+DescontarStock(): Task)
         public async Task DescontarStock(List<ItemCarritoDto> items)
         {
             foreach (var item in items)
             {
-                var inventario = await _context.Inventarios
-                    .Include(i => i.Producto)
-                    .FirstOrDefaultAsync(i => i.IdProducto == item.IdProducto);
+                var producto = await _context.Productos
+                    .Include(p => p.Inventario)
+                    .FirstOrDefaultAsync(p => p.IdProducto == item.IdProducto);
 
-                if (inventario == null || inventario.Stock < item.Cantidad)
+                if (producto == null || producto.Inventario == null || producto.Inventario.Stock < item.Cantidad)
                 {
-                    string nombreProd = inventario?.Producto?.Nombre ?? $"ID {item.IdProducto}";
+                    string nombreProd = producto?.Nombre ?? $"ID {item.IdProducto}";
                     throw new InvalidOperationException(
-                        $"Stock insuficiente para el artículo '{nombreProd}'. Disponible: {inventario?.Stock ?? 0} uds.");
+                        $"Stock insuficiente para el artículo '{nombreProd}'. Disponible: {producto?.Inventario?.Stock ?? 0} uds.");
                 }
 
-                inventario.Stock -= item.Cantidad;
+                producto.Inventario.Stock -= item.Cantidad;
             }
 
             await _context.SaveChangesAsync();

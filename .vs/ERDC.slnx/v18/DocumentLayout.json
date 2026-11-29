@@ -1,7 +1,44 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\usuariosadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\usuariosadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\mensajesadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\mensajesadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\pedidosadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\pedidosadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\tarjetasregalocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\tarjetasregalocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\blogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\blogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\contactocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\contactocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4706CE29-88DD-0AF5-E7C9-4D0AE7D5474A}|ERDC.Infrastructure\\ERDC.Infrastructure.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.infrastructure\\services\\cotizacionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4706CE29-88DD-0AF5-E7C9-4D0AE7D5474A}|ERDC.Infrastructure\\ERDC.Infrastructure.csproj|solutionrelative:erdc.infrastructure\\services\\cotizacionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|c:\\users\\dell latitude\\desktop\\erdc\\erdc.presentation\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85B03877-CFD5-7AF4-7B24-8F20C3DB38BC}|ERDC.Presentation\\ERDC.Presentation.csproj|solutionrelative:erdc.presentation\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 22,
           "Children": [
             {
               "$type": "Bookmark",
@@ -94,6 +131,115 @@
             {
               "$type": "Bookmark",
               "Name": "ST:11:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MensajesAdminController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\MensajesAdminController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\MensajesAdminController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\MensajesAdminController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\MensajesAdminController.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAmwGoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T22:05:42.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsuariosAdminController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\UsuariosAdminController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\UsuariosAdminController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\UsuariosAdminController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\UsuariosAdminController.cs",
+              "ViewState": "AgIAAFoBAAAAAAAAAAAYwGcBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T21:45:04.692Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TarjetasRegaloController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\TarjetasRegaloController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\TarjetasRegaloController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\TarjetasRegaloController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\TarjetasRegaloController.cs",
+              "ViewState": "AgIAAP4AAAAAAAAAAAAtwEIBAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T21:00:17.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PedidosAdminController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\PedidosAdminController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\PedidosAdminController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\PedidosAdminController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\PedidosAdminController.cs",
+              "ViewState": "AgIAAGMCAAAAAAAAAAAswHYCAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T20:39:49.812Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BlogController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\BlogController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\BlogController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\BlogController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\BlogController.cs",
+              "ViewState": "AgIAAEYBAAAAAAAAAAAQwFMBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T06:27:37.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAkDAAAAAAAAAAAowBgDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T21:36:02.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ContactoController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\ContactoController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\ContactoController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\ContactoController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\ContactoController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T04:21:41.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CotizacionService.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Infrastructure\\Services\\CotizacionService.cs",
+              "RelativeDocumentMoniker": "ERDC.Infrastructure\\Services\\CotizacionService.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Infrastructure\\Services\\CotizacionService.cs",
+              "RelativeToolTip": "ERDC.Infrastructure\\Services\\CotizacionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T23:01:20.467Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "ERDC.Presentation\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\DELL LATITUDE\\Desktop\\ERDC\\ERDC.Presentation\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "ERDC.Presentation\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T21:37:26.851Z"
             }
           ]
         }

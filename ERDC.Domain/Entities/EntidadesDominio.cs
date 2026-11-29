@@ -147,7 +147,6 @@ namespace ERDC.Domain.Entities
         [Column("precio", TypeName = "decimal(10,2)")]
         public decimal Precio { get; set; }
 
-        [MaxLength(255)]
         [Column("imagen_url")]
         public string? ImagenUrl { get; set; }
 

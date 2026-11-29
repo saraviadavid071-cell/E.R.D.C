@@ -16,3 +16,4 @@ C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Infrastructure\obj\Debug\net10.0\refint
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Infrastructure\obj\Debug\net10.0\ERDC.Infrastructure.pdb
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Infrastructure\obj\Debug\net10.0\ref\ERDC.Infrastructure.dll
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Infrastructure\bin\Debug\net10.0\QuestPDF.Fonts.Lato.br
+C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Infrastructure\obj\Debug\net10.0\ERDC.Infrastructure.sourcelink.json

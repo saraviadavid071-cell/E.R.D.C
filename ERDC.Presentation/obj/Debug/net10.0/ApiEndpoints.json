@@ -1,9 +1,99 @@
 [
   {
-    "ContainingType": "ERDC.Presentation.Controllers.PedidoController",
-    "Method": "CargarStockManual",
-    "RelativePath": "api/admin/inventario/{idProducto}/cargar-stock",
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CrearCategoria",
+    "RelativePath": "api/admin/categorias",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CrearCategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarCategoria",
+    "RelativePath": "api/admin/categorias/{idCategoriaRef}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarCategoriaDto",
+        "IsRequired": true
+      },
+      {
+        "Name": "idCategoriaRef",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoCategoria",
+    "RelativePath": "api/admin/categorias/{idCategoriaRef}/estado",
     "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoDto",
+        "IsRequired": true
+      },
+      {
+        "Name": "idCategoriaRef",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarCategoria",
+    "RelativePath": "api/admin/categorias/editar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarCategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoCategoria",
+    "RelativePath": "api/admin/categorias/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "ActualizarStock",
+    "RelativePath": "api/admin/inventario/{idProducto}",
+    "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -13,16 +103,32 @@
         "IsRequired": true
       },
       {
-        "Name": "unidades",
-        "Type": "System.Int32",
-        "IsRequired": false
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ActualizarStockDto",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "ERDC.Presentation.Controllers.PedidoController",
-    "Method": "GuardarNuevoInsumo",
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "ProcesarOrdenConKits",
+    "RelativePath": "api/admin/procesar-orden",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ProcesarOrdenAdminDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CrearProducto",
     "RelativePath": "api/admin/productos",
     "HttpMethod": "POST",
     "IsController": true,
@@ -30,44 +136,487 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "ERDC.Application.DTOs.NuevoProductoDto",
+        "Type": "ERDC.Presentation.Controllers.CrearProductoDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "ERDC.Presentation.Controllers.PedidoController",
-    "Method": "ObtenerCatalogo",
-    "RelativePath": "api/catalogo",
-    "HttpMethod": "GET",
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarProducto",
+    "RelativePath": "api/admin/productos/{idProductoRef}",
+    "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "categoria",
-        "Type": "System.String",
-        "IsRequired": false
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarProductoDto",
+        "IsRequired": true
       },
       {
-        "Name": "buscar",
-        "Type": "System.String",
+        "Name": "idProductoRef",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "ERDC.Presentation.Controllers.PedidoController",
-    "Method": "ValidarCupon",
-    "RelativePath": "api/cupones/validar/{codigo}",
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoProducto",
+    "RelativePath": "api/admin/productos/{idProductoRef}/estado",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoDto",
+        "IsRequired": true
+      },
+      {
+        "Name": "idProductoRef",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarProducto",
+    "RelativePath": "api/admin/productos/editar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarProductoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoProducto",
+    "RelativePath": "api/admin/productos/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarSubcategoria",
+    "RelativePath": "api/admin/subcategorias/editar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarSubcategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "EditarSubcategoria",
+    "RelativePath": "api/admin/subcategorias/editar",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarSubcategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoSubcategoria",
+    "RelativePath": "api/admin/subcategorias/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EstadoSubcategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AdminController",
+    "Method": "CambiarEstadoSubcategoria",
+    "RelativePath": "api/admin/subcategorias/estado",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EstadoSubcategoriaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "ActualizarDetallesCuenta",
+    "RelativePath": "api/auth/actualizar-detalles",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ActualizarDetallesCuentaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "CambiarPasswordDefinitiva",
+    "RelativePath": "api/auth/cambiar-password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarPasswordDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "ObtenerCarritoDeUsuario",
+    "RelativePath": "api/auth/carrito/{idUsuario}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "codigo",
-        "Type": "System.String",
+        "Name": "idUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "GuardarCarritoDeUsuario",
+    "RelativePath": "api/auth/carrito/{idUsuario}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.GuardarCarritoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "GuardarDireccionUsuario",
+    "RelativePath": "api/auth/direcciones",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.GuardarDireccionPerfilDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "ObtenerDireccionesUsuario",
+    "RelativePath": "api/auth/direcciones/{idUsuario}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "ObtenerMisPedidosYDescargas",
+    "RelativePath": "api/auth/mis-pedidos/{idUsuario}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.AuthController",
+    "Method": "RegistrarConCorreo",
+    "RelativePath": "api/auth/registro",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.RegistroCorreoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "GetArticulosPublicos",
+    "RelativePath": "api/Blog",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "GetArticuloDetalle",
+    "RelativePath": "api/Blog/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "CrearComentario",
+    "RelativePath": "api/Blog/{id}/comentarios",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CrearComentarioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "GetArticulosAdmin",
+    "RelativePath": "api/Blog/admin",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "CrearArticulo",
+    "RelativePath": "api/Blog/admin",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ArticuloAdminDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "EditarArticulo",
+    "RelativePath": "api/Blog/admin/{id}/editar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ArticuloAdminDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "EliminarArticulo",
+    "RelativePath": "api/Blog/admin/{id}/eliminar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.BlogController",
+    "Method": "ToggleArticulo",
+    "RelativePath": "api/Blog/admin/{id}/toggle",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.CatalogoController",
+    "Method": "ObtenerCatalogo",
+    "RelativePath": "api/catalogo",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.CatalogoController",
+    "Method": "ObtenerCategorias",
+    "RelativePath": "api/categorias",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.ContactoController",
+    "Method": "EnviarMensaje",
+    "RelativePath": "api/contacto/enviar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ContactoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.MensajesAdminController",
+    "Method": "ListarMensajes",
+    "RelativePath": "api/MensajesAdmin",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.MensajesAdminController",
+    "Method": "CambiarEstadoMensaje",
+    "RelativePath": "api/MensajesAdmin/{id}/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoMensajeDto",
         "IsRequired": true
       }
     ],
@@ -116,6 +665,185 @@
       {
         "Name": "pedidoDto",
         "Type": "ERDC.Application.DTOs.CrearPedidoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.PedidosAdminController",
+    "Method": "ListarPedidos",
+    "RelativePath": "api/PedidosAdmin",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.PedidosAdminController",
+    "Method": "ObtenerDetallePedido",
+    "RelativePath": "api/PedidosAdmin/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.PedidosAdminController",
+    "Method": "CambiarEstadoPedido",
+    "RelativePath": "api/PedidosAdmin/{id}/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CambiarEstadoPedidoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.TarjetasRegaloController",
+    "Method": "CanjearCodigo",
+    "RelativePath": "api/TarjetasRegalo/canjear",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CanjearTarjetaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.TarjetasRegaloController",
+    "Method": "GenerarPorPedido",
+    "RelativePath": "api/TarjetasRegalo/generar-por-pedido/{idPedido}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idPedido",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.TarjetasRegaloController",
+    "Method": "ObtenerTarjetasUsuario",
+    "RelativePath": "api/TarjetasRegalo/usuario/{idUsuario}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idUsuario",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.TarjetasRegaloController",
+    "Method": "ValidarCodigo",
+    "RelativePath": "api/TarjetasRegalo/validar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.ValidarTarjetaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.UsuariosAdminController",
+    "Method": "ListarPersonal",
+    "RelativePath": "api/UsuariosAdmin",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.UsuariosAdminController",
+    "Method": "CrearUsuarioInterno",
+    "RelativePath": "api/UsuariosAdmin",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.CrearUsuarioInternoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.UsuariosAdminController",
+    "Method": "EditarUsuarioInterno",
+    "RelativePath": "api/UsuariosAdmin/{id}/editar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EditarUsuarioInternoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ERDC.Presentation.Controllers.UsuariosAdminController",
+    "Method": "CambiarEstadoUsuario",
+    "RelativePath": "api/UsuariosAdmin/{id}/estado",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ERDC.Presentation.Controllers.EstadoUsuarioDto",
         "IsRequired": true
       }
     ],

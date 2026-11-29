@@ -13,3 +13,4 @@ C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Application\obj\Debug\net10.0\ERDC.Appl
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Application\obj\Debug\net10.0\refint\ERDC.Application.dll
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Application\obj\Debug\net10.0\ERDC.Application.pdb
 C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Application\obj\Debug\net10.0\ref\ERDC.Application.dll
+C:\Users\DELL LATITUDE\Desktop\ERDC\ERDC.Application\obj\Debug\net10.0\ERDC.Application.sourcelink.json

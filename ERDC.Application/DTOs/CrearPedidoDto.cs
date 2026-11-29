@@ -30,15 +30,4 @@ namespace ERDC.Application.DTOs
         public string MetodoPago { get; set; } = "cotizacion_pdf";
         public List<ItemCarritoDto> Items { get; set; } = new();
     }
-
-    public class NuevoProductoDto
-    {
-        public int IdCategoria { get; set; } = 1;
-        public string Sku { get; set; } = string.Empty;
-        public string Nombre { get; set; } = string.Empty;
-        public string? Descripcion { get; set; }
-        public decimal Precio { get; set; }
-        public int StockInicial { get; set; }
-        public string? ImagenUrl { get; set; }
-    }
 }
