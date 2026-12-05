@@ -354,7 +354,7 @@ export default function App() {
     }
     if (usuarioActual.usaPasswordTemporal) {
       setMensajeBloqueoCompra(
-        "Restricción de seguridad: Tu cuenta está utilizando una contraseña temporal. Abre el enlace del correo electrónico (puedes pulsar 'Reenviar >' en la barra negra) y establece tu contraseña definitiva antes de finalizar pedidos."
+        "Restricción de seguridad: Tu cuenta está utilizando una contraseña temporal. Pulsa 'Cambiar contraseña >' en la barra superior o ve a Detalles de la cuenta para establecer tu contraseña definitiva antes de finalizar pedidos."
       );
       navegarA("cuenta");
       return false;
@@ -820,6 +820,7 @@ export default function App() {
         <VistaTarjetaRegalo
           onAgregarAlCarrito={(item) => agregarAlCarrito(item, false)}
           onIrACarrito={() => navegarA("carrito")}
+          onVolverInicio={() => navegarA("inicio")}
         />
       )}
 

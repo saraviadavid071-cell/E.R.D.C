@@ -12,6 +12,54 @@ const SUBCATEGORIAS_SUGERIDAS = {
   Desechables: ["Vasos desechables", "Pajillas ecologicas", "Servilletas de barra"]
 };
 
+const PREFIJOS_CATEGORIA = {
+  herramientas: "HR",
+  cristaleria: "CR",
+  desechables: "DS",
+  bebidas: "BB",
+  promociones: "PR",
+  "tarjetas de regalo": "TR"
+};
+
+const limpiarTexto = (txt = "") =>
+  String(txt)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+
+const generarSkuSugerido = (nombreCategoria, nombreSubcategoria, listaProductos = []) => {
+  if (!nombreCategoria || !nombreSubcategoria) return "";
+
+  const catLimpia = limpiarTexto(nombreCategoria).toLowerCase();
+  const prefCat =
+    PREFIJOS_CATEGORIA[catLimpia] ||
+    catLimpia.replace(/[^a-z]/g, "").slice(0, 2).toUpperCase();
+
+  const primeraPalabraSub = limpiarTexto(nombreSubcategoria)
+    .split(/[\s\-/]+/)[0]
+    .replace(/[^a-zA-Z]/g, "");
+  const prefSub = (primeraPalabraSub.slice(0, 3) || "GEN").toUpperCase();
+
+  if (!prefCat || !prefSub) return "";
+
+  const prefijoBase = `${prefCat}-${prefSub}-`;
+  let maxNumero = 0;
+
+  listaProductos.forEach((p) => {
+    const skuActual = String(p.sku || "").trim().toUpperCase();
+    if (skuActual.startsWith(prefijoBase)) {
+      const sufijo = skuActual.slice(prefijoBase.length);
+      const num = parseInt(sufijo, 10);
+      if (!isNaN(num) && num > maxNumero) {
+        maxNumero = num;
+      }
+    }
+  });
+
+  const siguiente = String(maxNumero + 1).padStart(2, "0");
+  return `${prefijoBase}${siguiente}`;
+};
+
 export default function PanelAdminERDC({
   usuarioActual = null,
   productos = [],
@@ -153,10 +201,10 @@ export default function PanelAdminERDC({
         body: JSON.stringify({ id: Number(prod.idProducto), activo: nuevoEstadoActivo })
       });
       const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data.mensaje || "No se pudo actualizar el estado en SQL Server.");
+      if (!resp.ok) throw new Error(data.mensaje || "No se pudo actualizar el estado del producto.");
 
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(data.mensaje || "Estado del producto actualizado en SQL Server.");
+      mostrarAviso(data.mensaje || "Estado del producto actualizado correctamente.");
     } catch (err) {
       mostrarAviso(err.message, "error");
     }
@@ -187,7 +235,7 @@ export default function PanelAdminERDC({
 
       setProductoEditando(null);
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(data.mensaje || "Producto actualizado correctamente en SQL Server.");
+      mostrarAviso(data.mensaje || "Producto actualizado correctamente.");
     } catch (err) {
       mostrarAviso(err.message, "error");
     } finally {
@@ -238,11 +286,12 @@ export default function PanelAdminERDC({
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(data.mensaje || "Error al guardar categoría.");
 
+      const nombreGuardado = nombreCategoria.trim();
       setNombreCategoria("");
       setDescripcionCategoria("");
       setSubcategoriasCategoria("");
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(`Categoría "${nombreCategoria.trim()}" guardada en SQL Server.`);
+      mostrarAviso(`Categoría "${nombreGuardado}" guardada correctamente.`);
     } catch (err) {
       mostrarAviso(err.message, "error");
     } finally {
@@ -270,7 +319,7 @@ export default function PanelAdminERDC({
 
       setCatEditando(null);
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(data.mensaje || "Categoría actualizada en SQL Server.");
+      mostrarAviso(data.mensaje || "Categoría actualizada correctamente.");
     } catch (err) {
       mostrarAviso(err.message, "error");
     } finally {
@@ -316,7 +365,7 @@ export default function PanelAdminERDC({
 
       setSubEditando(null);
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(data.mensaje || "Subcategoría actualizada en SQL Server.");
+      mostrarAviso(data.mensaje || "Subcategoría actualizada correctamente.");
     } catch (err) {
       mostrarAviso(err.message, "error");
     } finally {
@@ -370,6 +419,7 @@ export default function PanelAdminERDC({
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(data.mensaje || "No se pudo guardar el producto.");
 
+      const nombreGuardado = nombreProducto.trim();
       setSkuProducto("");
       setNombreProducto("");
       setIdCategoriaProducto("");
@@ -380,7 +430,7 @@ export default function PanelAdminERDC({
       setImagenUrlProducto("");
       setNombreArchivoProd("");
       if (onRecargarDatos) await onRecargarDatos();
-      mostrarAviso(`Producto "${nombreProducto.trim()}" guardado en SQL Server.`);
+      mostrarAviso(`Producto "${nombreGuardado}" guardado correctamente.`);
     } catch (err) {
       mostrarAviso(err.message, "error");
     } finally {
@@ -388,16 +438,24 @@ export default function PanelAdminERDC({
     }
   };
 
-  const productosFiltrados = productos.filter((p) => {
-    const coincideCat = filtroCategoriaAdmin === "Todas" || p.categoria === filtroCategoriaAdmin;
-    const termino = busquedaAdmin.trim().toLowerCase();
-    const coincideTexto =
-      !termino ||
-      String(p.nombre || "").toLowerCase().includes(termino) ||
-      String(p.sku || "").toLowerCase().includes(termino) ||
-      String(p.subcategoria || "").toLowerCase().includes(termino);
-    return coincideCat && coincideTexto;
-  });
+  // Filtrado y ordenamiento ascendente por SKU (01, 02, 03, 04, 05...)
+  const productosFiltrados = productos
+    .filter((p) => {
+      const coincideCat = filtroCategoriaAdmin === "Todas" || p.categoria === filtroCategoriaAdmin;
+      const termino = busquedaAdmin.trim().toLowerCase();
+      const coincideTexto =
+        !termino ||
+        String(p.nombre || "").toLowerCase().includes(termino) ||
+        String(p.sku || "").toLowerCase().includes(termino) ||
+        String(p.subcategoria || "").toLowerCase().includes(termino);
+      return coincideCat && coincideTexto;
+    })
+    .sort((a, b) =>
+      String(a.sku || "").localeCompare(String(b.sku || ""), "es", {
+        numeric: true,
+        sensitivity: "base"
+      })
+    );
 
   const opcionesMenu = esBodega
     ? [
@@ -518,7 +576,7 @@ export default function PanelAdminERDC({
               <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}>
                 <button type="button" onClick={() => setProductoEditando(null)} style={{ background: "#e4e4e7", color: "#18181b", border: "none", padding: "10px 18px", borderRadius: "6px", fontWeight: "700", cursor: "pointer" }}>Cancelar</button>
                 <button type="submit" disabled={procesando} style={{ background: "#b91c1c", color: "#ffffff", border: "none", padding: "10px 22px", borderRadius: "6px", fontWeight: "800", cursor: "pointer" }}>
-                  {procesando ? "Guardando..." : "Guardar Cambios en SQL"}
+                  {procesando ? "Guardando..." : "Guardar cambios"}
                 </button>
               </div>
             </form>
@@ -701,7 +759,7 @@ export default function PanelAdminERDC({
                           <input
                             type="number"
                             min="1"
-                            placeholder="Cant."
+                            placeholder="0"
                             value={cantidadesStock[prod.idProducto] || ""}
                             onChange={(e) => setCantidadesStock((prev) => ({ ...prev, [prod.idProducto]: e.target.value }))}
                             style={{ width: "68px", padding: "7px", border: "1px solid #d4d4d8", borderRadius: "5px", textAlign: "center" }}
@@ -739,15 +797,15 @@ export default function PanelAdminERDC({
                 <form onSubmit={guardarCategoria} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                   <div>
                     <label style={labelStyle}>Nombre de la Categoría Principal *</label>
-                    <input type="text" placeholder="Ej: Herramientas" value={nombreCategoria} onChange={(e) => setNombreCategoria(e.target.value)} style={inputStyle} />
+                    <input type="text" placeholder="" value={nombreCategoria} onChange={(e) => setNombreCategoria(e.target.value)} style={inputStyle} />
                   </div>
                   <div>
                     <label style={labelStyle}>Subcategorías (separadas por coma)</label>
-                    <input type="text" placeholder="Ej: Abridores, Cocteleras, Jiggers" value={subcategoriasCategoria} onChange={(e) => setSubcategoriasCategoria(e.target.value)} style={inputStyle} />
+                    <input type="text" placeholder="" value={subcategoriasCategoria} onChange={(e) => setSubcategoriasCategoria(e.target.value)} style={inputStyle} />
                   </div>
                   <div>
                     <label style={labelStyle}>Descripción</label>
-                    <textarea rows={2} placeholder="Ej: Utensilios profesionales de barra..." value={descripcionCategoria} onChange={(e) => setDescripcionCategoria(e.target.value)} style={inputStyle} />
+                    <textarea rows={2} placeholder="" value={descripcionCategoria} onChange={(e) => setDescripcionCategoria(e.target.value)} style={inputStyle} />
                   </div>
                   <button type="submit" disabled={procesando} style={{ background: "#18181b", color: "#fff", border: "none", padding: "11px", borderRadius: "6px", fontSize: "13px", fontWeight: "800", cursor: "pointer" }}>
                     Guardar Categoría
@@ -762,11 +820,11 @@ export default function PanelAdminERDC({
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "18px", marginBottom: "18px" }}>
                     <div>
                       <label style={labelStyle}>Código SKU *</label>
-                      <input type="text" placeholder="Ej: HR-ABR-001" value={skuProducto} onChange={(e) => setSkuProducto(e.target.value)} style={{ ...inputStyle, fontFamily: "monospace" }} />
+                      <input type="text" placeholder="" value={skuProducto} onChange={(e) => setSkuProducto(e.target.value)} style={{ ...inputStyle, fontFamily: "monospace" }} />
                     </div>
                     <div>
                       <label style={labelStyle}>Nombre del producto *</label>
-                      <input type="text" placeholder="Ej: Abridor Profesional Speed Opener" value={nombreProducto} onChange={(e) => setNombreProducto(e.target.value)} style={inputStyle} />
+                      <input type="text" placeholder="" value={nombreProducto} onChange={(e) => setNombreProducto(e.target.value)} style={inputStyle} />
                     </div>
                     <div>
                       <label style={labelStyle}>1. Categoría Principal *</label>
@@ -777,7 +835,13 @@ export default function PanelAdminERDC({
                           setIdCategoriaProducto(catId);
                           const catObj = categorias.find((c) => String(c.idCategoria) === String(catId));
                           const subsActivas = obtenerSubcategoriasActivasDeCategoria(catObj);
-                          setSubcategoriaProducto(subsActivas[0] || "");
+                          const subInicial = subsActivas[0] || "";
+                          setSubcategoriaProducto(subInicial);
+                          if (catObj && subInicial) {
+                            setSkuProducto(generarSkuSugerido(catObj.nombre, subInicial, productos));
+                          } else {
+                            setSkuProducto("");
+                          }
                         }}
                         style={inputStyle}
                       >
@@ -793,7 +857,13 @@ export default function PanelAdminERDC({
                       <label style={labelStyle}>2. Subcategoría *</label>
                       <select
                         value={subcategoriaProducto}
-                        onChange={(e) => setSubcategoriaProducto(e.target.value)}
+                        onChange={(e) => {
+                          const subSeleccionada = e.target.value;
+                          setSubcategoriaProducto(subSeleccionada);
+                          if (categoriaSeleccionadaObj && subSeleccionada) {
+                            setSkuProducto(generarSkuSugerido(categoriaSeleccionadaObj.nombre, subSeleccionada, productos));
+                          }
+                        }}
                         disabled={!idCategoriaProducto}
                         style={{
                           ...inputStyle,
@@ -817,23 +887,23 @@ export default function PanelAdminERDC({
                     </div>
                     <div>
                       <label style={labelStyle}>Material y especificaciones técnicas</label>
-                      <input type="text" placeholder="Ej: Acero inoxidable 304 - 18 cm" value={materialEspecificaciones} onChange={(e) => setMaterialEspecificaciones(e.target.value)} style={inputStyle} />
+                      <input type="text" placeholder="" value={materialEspecificaciones} onChange={(e) => setMaterialEspecificaciones(e.target.value)} style={inputStyle} />
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
                       <div>
                         <label style={labelStyle}>Precio (C$) *</label>
-                        <input type="number" step="0.01" min="0" placeholder="Ej: 250.00" value={precioProducto} onChange={(e) => setPrecioProducto(e.target.value)} style={inputStyle} />
+                        <input type="number" step="0.01" min="0" placeholder="0.00" value={precioProducto} onChange={(e) => setPrecioProducto(e.target.value)} style={inputStyle} />
                       </div>
                       <div>
                         <label style={labelStyle}>Stock inicial *</label>
-                        <input type="number" min="0" placeholder="Ej: 30" value={stockInicialProducto} onChange={(e) => setStockInicialProducto(e.target.value)} style={inputStyle} />
+                        <input type="number" min="0" placeholder="0" value={stockInicialProducto} onChange={(e) => setStockInicialProducto(e.target.value)} style={inputStyle} />
                       </div>
                     </div>
                   </div>
                   <div style={{ marginBottom: "22px" }}>
                     <label style={labelStyle}>Imagen del producto (URL o archivo desde tu PC)</label>
                     <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                      <input type="text" placeholder="Pega un enlace https://... o usa el botón Elegir imagen" value={imagenUrlProducto.startsWith("data:") ? "" : imagenUrlProducto} onChange={(e) => { setNombreArchivoProd(""); setImagenUrlProducto(e.target.value); }} style={inputStyle} />
+                      <input type="text" placeholder="https://..." value={imagenUrlProducto.startsWith("data:") ? "" : imagenUrlProducto} onChange={(e) => { setNombreArchivoProd(""); setImagenUrlProducto(e.target.value); }} style={inputStyle} />
                       <label style={{ background: "#18181b", color: "#ffffff", padding: "10px 18px", borderRadius: "6px", fontSize: "13px", fontWeight: "700", cursor: "pointer", whiteSpace: "nowrap" }}>
                         Elegir imagen
                         <input type="file" accept="image/*" onChange={(e) => manejarImagenProducto(e, false)} style={{ display: "none" }} />

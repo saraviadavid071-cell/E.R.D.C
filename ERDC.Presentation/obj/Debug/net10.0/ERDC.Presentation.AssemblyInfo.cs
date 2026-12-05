@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ERDC.Presentation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f2f89a30cf12a9aeab7de3ca25d3b6f657480e2c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e9be829da78692bdb0dd2f8fb55ddb64b9e121e8")]
 [assembly: System.Reflection.AssemblyProductAttribute("ERDC.Presentation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ERDC.Presentation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

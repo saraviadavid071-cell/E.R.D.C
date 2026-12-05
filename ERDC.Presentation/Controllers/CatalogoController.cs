@@ -101,7 +101,7 @@ namespace ERDC.Presentation.Controllers
                 FROM productos p
                 LEFT JOIN categorias c ON p.id_categoria = c.id_categoria
                 LEFT JOIN inventarios i ON p.id_producto = i.id_producto
-                ORDER BY p.id_producto DESC;";
+                ORDER BY p.sku ASC;";
 
             using var reader = await cmd.ExecuteReaderAsync();
             while (await reader.ReadAsync())

@@ -58,7 +58,7 @@ export default function VistaMiCuenta({
   // Estado de REGISTRARSE
   const [emailRegistro, setEmailRegistro] = useState("");
 
-  // Navegación interna: "bienvenida" | "pedidos" | "descargas" | "tarjetas" | "direcciones" | "detalles" | "cambiar_password"
+  // Navegación interna: "bienvenida" | "pedidos" | "descargas" | "tarjetas" | "direcciones" | "detalles"
   const [pestanaCuenta, setPestanaCuenta] = useState("bienvenida");
 
   // Sub-vista dentro de DIRECCIONES: null | "facturacion" | "envio"
@@ -76,15 +76,6 @@ export default function VistaMiCuenta({
   const [verPassActual, setVerPassActual] = useState(false);
   const [verPassNueva, setVerPassNueva] = useState(false);
   const [verPassConfirmar, setVerPassConfirmar] = useState(false);
-
-  // Modal de Correo Electrónico Recibido
-  const [correoRecibidoModal, setCorreoRecibidoModal] = useState(null);
-
-  // Estados de cambio de contraseña desde enlace de correo
-  const [nuevaPassword, setNuevaPassword] = useState("");
-  const [confirmarNuevaPassword, setConfirmarNuevaPassword] = useState("");
-  const [mostrarPass1, setMostrarPass1] = useState(false);
-  const [mostrarPass2, setMostrarPass2] = useState(false);
 
   // Historial por idUsuario
   const [misPedidos, setMisPedidos] = useState([]);
@@ -235,8 +226,35 @@ export default function VistaMiCuenta({
     const deseaCambiarClave =
       passNuevaDetalles.trim() !== "" || passConfirmarDetalles.trim() !== "";
 
+    if (deseaCambiarClave && passNuevaDetalles.trim() !== passConfirmarDetalles.trim()) {
+      setMensajeAlerta({
+        tipo: "error",
+        texto: "La nueva contraseña y su confirmación no coinciden."
+      });
+      return;
+    }
+
     setCargando(true);
     try {
+      const usaTemporal = Boolean(usuarioActual?.usaPasswordTemporal);
+
+      // Si usa contraseña temporal y está definiendo su clave definitiva, la guardamos sin pedir contraseña actual
+      if (usaTemporal && deseaCambiarClave) {
+        const respPass = await fetch(`${apiUrl}/api/auth/cambiar-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idUsuario: Number(usuarioActual?.idUsuario || 0),
+            nuevaPassword: passNuevaDetalles.trim(),
+            confirmarPassword: passConfirmarDetalles.trim()
+          })
+        });
+        const dataPass = await respPass.json().catch(() => ({}));
+        if (!respPass.ok) {
+          throw new Error(dataPass.mensaje || "No se pudo establecer la nueva contraseña.");
+        }
+      }
+
       const resp = await fetch(`${apiUrl}/api/auth/actualizar-detalles`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -246,26 +264,32 @@ export default function VistaMiCuenta({
           apellidos: detallesApellidos.trim(),
           nombreVisible: detallesNombreVisible.trim(),
           email: detallesEmail.trim(),
-          passwordActual: deseaCambiarClave ? passActualDetalles.trim() : null,
-          nuevaPassword: deseaCambiarClave ? passNuevaDetalles.trim() : null,
-          confirmarNuevaPassword: deseaCambiarClave ? passConfirmarDetalles.trim() : null
+          passwordActual: !usaTemporal && deseaCambiarClave ? passActualDetalles.trim() : null,
+          nuevaPassword: !usaTemporal && deseaCambiarClave ? passNuevaDetalles.trim() : null,
+          confirmarNuevaPassword: !usaTemporal && deseaCambiarClave ? passConfirmarDetalles.trim() : null
         })
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
-        throw new Error(data.mensaje || "No se pudieron guardar los cambios en SQL Server.");
+        throw new Error(data.mensaje || "No se pudieron guardar los cambios.");
       }
 
-      if (data.usuario) {
-        onUsuarioAutenticado(data.usuario);
-      }
+      const usuarioActualizado = {
+        ...(data.usuario || usuarioActual),
+        ...(usaTemporal && deseaCambiarClave ? { usaPasswordTemporal: false } : {})
+      };
+      onUsuarioAutenticado(usuarioActualizado);
+
       setPassActualDetalles("");
       setPassNuevaDetalles("");
       setPassConfirmarDetalles("");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setMensajeAlerta({
         tipo: "ok",
-        texto: data.mensaje || "Detalles de la cuenta actualizados correctamente."
+        texto:
+          usaTemporal && deseaCambiarClave
+            ? "Tu contraseña definitiva y los detalles de tu cuenta se guardaron correctamente. Ya tienes habilitadas las compras en la tienda."
+            : data.mensaje || "Detalles de la cuenta actualizados correctamente."
       });
     } catch (err) {
       setMensajeAlerta({ tipo: "error", texto: err.message });
@@ -328,63 +352,11 @@ export default function VistaMiCuenta({
         throw new Error(data.mensaje || "No se pudo completar el registro.");
       }
 
+      // Redirige directamente al panel de Mi Cuenta sin abrir ningún modal simulado de correo
       onUsuarioAutenticado(data.usuario);
       setPestanaCuenta("bienvenida");
       setEmailRegistro("");
-
-      setCorreoRecibidoModal({
-        nombreVisible: data.usuario.nombreVisible,
-        email: data.usuario.email,
-        passwordTemporal: data.usuario.passwordTemporalGenerada || "Temp-ERDC"
-      });
-    } catch (err) {
-      setMensajeAlerta({ tipo: "error", texto: err.message });
-    } finally {
-      setCargando(false);
-    }
-  };
-
-  const manejarGuardarNuevaPassword = async (e) => {
-    e.preventDefault();
-    setMensajeAlerta(null);
-
-    if (!nuevaPassword.trim() || !confirmarNuevaPassword.trim()) {
-      setMensajeAlerta({ tipo: "error", texto: "Por favor completa ambos campos de contraseña." });
-      return;
-    }
-    if (nuevaPassword.trim() !== confirmarNuevaPassword.trim()) {
-      setMensajeAlerta({ tipo: "error", texto: "Las contraseñas no coinciden." });
-      return;
-    }
-
-    setCargando(true);
-    try {
-      const resp = await fetch(`${apiUrl}/api/auth/cambiar-password`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          idUsuario: usuarioActual.idUsuario,
-          nuevaPassword: nuevaPassword.trim(),
-          confirmarPassword: confirmarNuevaPassword.trim()
-        })
-      });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        throw new Error(data.mensaje || "No se pudo guardar la nueva contraseña.");
-      }
-
-      onUsuarioAutenticado({
-        ...usuarioActual,
-        usaPasswordTemporal: false
-      });
-
-      setNuevaPassword("");
-      setConfirmarNuevaPassword("");
-      setPestanaCuenta("bienvenida");
-      setMensajeAlerta({
-        tipo: "ok",
-        texto: "Tu contraseña definitiva ha sido encriptada y guardada. Ya tienes habilitadas las compras en la tienda."
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setMensajeAlerta({ tipo: "error", texto: err.message });
     } finally {
@@ -397,116 +369,6 @@ export default function VistaMiCuenta({
 
   return (
     <div translate="no" className="notranslate" style={{ background: "#ffffff", minHeight: "82vh" }}>
-      {/* MODAL DEL CORREO ELECTRÓNICO RECIBIDO */}
-      {correoRecibidoModal && (
-        <div
-          onClick={() => setCorreoRecibidoModal(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.72)",
-            zIndex: 3500,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px"
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: "460px",
-              background: "#141414",
-              color: "#ffffff",
-              borderRadius: "10px",
-              overflow: "hidden",
-              boxShadow: "0 24px 48px rgba(0,0,0,0.5)",
-              border: "1px solid #27272a"
-            }}
-          >
-            <div style={{ padding: "14px 18px", background: "#1f1f22", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#d4d4d8" }}>
-              <div>
-                <strong style={{ color: "#ffffff" }}>El Rincón del Cocktail</strong> &lt;tienda@elrincondelcocktail.com.ni&gt;
-                <div style={{ fontSize: "11px", color: "#a1a1aa" }}>para {correoRecibidoModal.email}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCorreoRecibidoModal(null)}
-                style={{ background: "transparent", border: "none", color: "#ffffff", fontSize: "18px", cursor: "pointer" }}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div style={{ background: "#b91c1c", padding: "38px 28px" }}>
-              <div style={{ fontSize: "32px", fontWeight: "500", lineHeight: "1.2", color: "#ffffff" }}>
-                Bienvenido a El Rincón del Cocktail
-              </div>
-            </div>
-
-            <div style={{ padding: "28px", fontSize: "13px", lineHeight: "1.7", color: "#d4d4d8" }}>
-              <p style={{ margin: "0 0 14px 0" }}>
-                Hola <strong>{correoRecibidoModal.nombreVisible}</strong>,
-              </p>
-              <p style={{ margin: "0 0 16px 0" }}>
-                Gracias por crear una cuenta en El Rincón del Cocktail. Tu nombre de usuario es{" "}
-                <strong style={{ color: "#ffffff" }}>{correoRecibidoModal.nombreVisible}</strong>{" "}
-                (contraseña temporal asignada: <strong style={{ color: "#fca5a5" }}>{correoRecibidoModal.passwordTemporal}</strong>).
-                Puedes acceder al área de tu cuenta para ver pedidos, cambiar tu contraseña y más en:
-              </p>
-
-              <div style={{ marginBottom: "18px" }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCorreoRecibidoModal(null);
-                    setPestanaCuenta("bienvenida");
-                  }}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    padding: 0,
-                    color: "#f87171",
-                    textDecoration: "underline",
-                    fontSize: "13px",
-                    cursor: "pointer",
-                    textAlign: "left"
-                  }}
-                >
-                  http://localhost:5173/mi-cuenta/
-                </button>
-              </div>
-
-              <div style={{ marginBottom: "20px" }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCorreoRecibidoModal(null);
-                    setPestanaCuenta("cambiar_password");
-                  }}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    padding: 0,
-                    color: "#f87171",
-                    textDecoration: "underline",
-                    fontSize: "13px",
-                    fontWeight: "700",
-                    cursor: "pointer",
-                    textAlign: "left"
-                  }}
-                >
-                  Haz clic aquí para establecer tu nueva contraseña.
-                </button>
-              </div>
-
-              <p style={{ margin: 0, color: "#a1a1aa" }}>Esperamos verte pronto.</p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* BANNER SUPERIOR OSCURO: MI CUENTA */}
       <div
         style={{
@@ -665,7 +527,7 @@ export default function VistaMiCuenta({
                 </div>
 
                 <p style={{ fontSize: "14px", color: "#27272a", lineHeight: "1.6", margin: "0 0 16px 0" }}>
-                  Se enviará un enlace a tu dirección de correo electrónico para establecer una nueva contraseña.
+                  Al registrarte accederás directamente a tu panel de Mi Cuenta, donde podrás establecer tu contraseña definitiva antes de realizar tus compras.
                 </p>
 
                 <p style={{ fontSize: "13px", color: "#3f3f46", lineHeight: "1.6", margin: "0 0 22px 0" }}>
@@ -691,77 +553,8 @@ export default function VistaMiCuenta({
               </form>
             </div>
           </div>
-        ) : pestanaCuenta === "cambiar_password" ? (
-          /* CASO B: PANTALLA "INTRODUCE UNA NUEVA CONTRASEÑA" */
-          <div style={{ maxWidth: "520px", margin: "0 auto" }}>
-            <p style={{ fontSize: "16px", color: "#18181b", marginBottom: "24px" }}>
-              Introduce una nueva contraseña.
-            </p>
-
-            <form onSubmit={manejarGuardarNuevaPassword}>
-              <div style={{ marginBottom: "20px" }}>
-                <label style={labelStyle}>
-                  Nueva contraseña <span style={{ color: "#b91c1c" }}>*</span>
-                </label>
-                <div style={{ position: "relative" }}>
-                  <input
-                    type={mostrarPass1 ? "text" : "password"}
-                    placeholder="Escribe tu nueva contraseña definitiva"
-                    value={nuevaPassword}
-                    onChange={(e) => setNuevaPassword(e.target.value)}
-                    style={{ ...inputStyle, paddingRight: "42px" }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarPass1(!mostrarPass1)}
-                    style={{ position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)", background: "transparent", border: "none", cursor: "pointer", fontSize: "15px" }}
-                  >
-                    👁
-                  </button>
-                </div>
-              </div>
-
-              <div style={{ marginBottom: "24px" }}>
-                <label style={labelStyle}>
-                  Vuelve a introducir tu nueva contraseña <span style={{ color: "#b91c1c" }}>*</span>
-                </label>
-                <div style={{ position: "relative" }}>
-                  <input
-                    type={mostrarPass2 ? "text" : "password"}
-                    placeholder="Repite tu nueva contraseña"
-                    value={confirmarNuevaPassword}
-                    onChange={(e) => setConfirmarNuevaPassword(e.target.value)}
-                    style={{ ...inputStyle, paddingRight: "42px" }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarPass2(!mostrarPass2)}
-                    style={{ position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)", background: "transparent", border: "none", cursor: "pointer", fontSize: "15px" }}
-                  >
-                    👁
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={cargando}
-                style={{
-                  background: "#b91c1c",
-                  color: "#ffffff",
-                  border: "none",
-                  padding: "12px 26px",
-                  fontSize: "15px",
-                  fontWeight: "600",
-                  cursor: "pointer"
-                }}
-              >
-                Guardar
-              </button>
-            </form>
-          </div>
         ) : (
-          /* CASO C: PANEL MI CUENTA CON EL MENÚ LATERAL COMPLETO */
+          /* CASO B: PANEL MI CUENTA CON EL MENÚ LATERAL COMPLETO */
           <div style={{ display: "grid", gridTemplateColumns: "240px 1fr", gap: "48px", alignItems: "start" }}>
             <aside style={{ borderTop: "1px solid #f1f1f4" }}>
               {/* 1. ESCRITORIO */}
@@ -866,17 +659,15 @@ export default function VistaMiCuenta({
                   }}
                 >
                   <div style={{ fontSize: "14px", lineHeight: "1.6" }}>
-                    Tu cuenta está utilizando una contraseña temporal. Te hemos enviado por correo electrónico un enlace para cambiar tu contraseña.
+                    Tu cuenta está utilizando una contraseña temporal. Por seguridad, debes establecer una contraseña definitiva antes de realizar tus compras.
                   </div>
                   <button
                     type="button"
-                    onClick={() =>
-                      setCorreoRecibidoModal({
-                        nombreVisible: usuarioActual.nombreVisible,
-                        email: usuarioActual.email,
-                        passwordTemporal: usuarioActual.passwordTemporalGenerada || "Activa"
-                      })
-                    }
+                    onClick={() => {
+                      setPestanaCuenta("detalles");
+                      setTipoDireccionEditando(null);
+                      setMensajeAlerta(null);
+                    }}
                     style={{
                       background: "transparent",
                       border: "none",
@@ -887,7 +678,7 @@ export default function VistaMiCuenta({
                       whiteSpace: "nowrap"
                     }}
                   >
-                    Reenviar &gt;
+                    Cambiar contraseña &gt;
                   </button>
                 </div>
               )}
@@ -1472,34 +1263,40 @@ export default function VistaMiCuenta({
                     />
                   </div>
 
-                  <div style={{ fontSize: "14px", color: "#18181b", marginBottom: "18px" }}>
-                    Cambio de contraseña
+                  <div style={{ fontSize: "15px", fontWeight: "800", color: "#18181b", marginBottom: "16px" }}>
+                    {usuarioActual.usaPasswordTemporal
+                      ? "Establecer contraseña definitiva"
+                      : "Cambio de contraseña"}
                   </div>
 
-                  <div style={{ marginBottom: "20px" }}>
-                    <label style={labelStyle}>
-                      Contraseña actual (déjalo en blanco para no cambiarla)
-                    </label>
-                    <div style={{ position: "relative" }}>
-                      <input
-                        type={verPassActual ? "text" : "password"}
-                        value={passActualDetalles}
-                        onChange={(e) => setPassActualDetalles(e.target.value)}
-                        style={{ ...inputStyle, paddingRight: "42px" }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setVerPassActual(!verPassActual)}
-                        style={{ position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)", background: "transparent", border: "none", cursor: "pointer", fontSize: "15px" }}
-                      >
-                        👁
-                      </button>
+                  {!usuarioActual.usaPasswordTemporal && (
+                    <div style={{ marginBottom: "20px" }}>
+                      <label style={labelStyle}>
+                        Contraseña actual (déjalo en blanco para no cambiarla)
+                      </label>
+                      <div style={{ position: "relative" }}>
+                        <input
+                          type={verPassActual ? "text" : "password"}
+                          value={passActualDetalles}
+                          onChange={(e) => setPassActualDetalles(e.target.value)}
+                          style={{ ...inputStyle, paddingRight: "42px" }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setVerPassActual(!verPassActual)}
+                          style={{ position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)", background: "transparent", border: "none", cursor: "pointer", fontSize: "15px" }}
+                        >
+                          👁
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div style={{ marginBottom: "20px" }}>
                     <label style={labelStyle}>
-                      Nueva contraseña (déjalo en blanco para no cambiarla)
+                      {usuarioActual.usaPasswordTemporal
+                        ? "Nueva contraseña definitiva"
+                        : "Nueva contraseña (déjalo en blanco para no cambiarla)"}
                     </label>
                     <div style={{ position: "relative" }}>
                       <input
@@ -1520,7 +1317,9 @@ export default function VistaMiCuenta({
 
                   <div style={{ marginBottom: "24px" }}>
                     <label style={labelStyle}>
-                      Confirmar nueva contraseña (déjalo en blanco para no cambiarla)
+                      {usuarioActual.usaPasswordTemporal
+                        ? "Confirmar nueva contraseña definitiva"
+                        : "Confirmar nueva contraseña (déjalo en blanco para no cambiarla)"}
                     </label>
                     <div style={{ position: "relative" }}>
                       <input

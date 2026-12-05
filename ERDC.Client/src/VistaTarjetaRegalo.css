@@ -1,0 +1,462 @@
+/* ==========================================================================
+   VISTA TARJETA DE REGALO — EL RINCÓN DEL COCKTAIL (E.R.D.C.)
+   Paleta: Negro (#111111), Blanco (#ffffff), Rojo Vino (#a51c30 / #8b1e2f)
+   ========================================================================== */
+
+.erdc-gc-page {
+  background-color: #ffffff;
+  width: 100%;
+  min-height: 70vh;
+}
+
+/* 1. BANNER SUPERIOR CON FOTOGRAFÍA DE COCTELERÍA Y FILTRO OSCURO */
+.erdc-gc-banner {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background-color: #141414;
+  background-image: url("https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center 45%;
+}
+
+.erdc-gc-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0.62)
+  );
+}
+
+.erdc-gc-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 36px 20px;
+}
+
+.erdc-gc-title {
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.erdc-gc-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #e4e4e7;
+}
+
+.erdc-gc-crumb-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #d4d4d8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.erdc-gc-crumb-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.erdc-gc-crumb-sep {
+  color: #a1a1aa;
+}
+
+.erdc-gc-crumb-current {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* 2. CONTENEDOR Y CUADRÍCULA DE 3 TARJETAS */
+.erdc-gc-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 54px 24px 72px 24px;
+  background-color: #ffffff;
+}
+
+.erdc-gc-toast {
+  max-width: 520px;
+  margin: 0 auto 28px auto;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.erdc-gc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  justify-items: center;
+}
+
+.erdc-gc-card {
+  width: 100%;
+  max-width: 315px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  outline: none;
+}
+
+.erdc-gc-card:hover {
+  transform: translateY(-6px);
+}
+
+.erdc-gc-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  background-color: #18181b;
+}
+
+.erdc-gc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.erdc-gc-card:hover .erdc-gc-img {
+  transform: scale(1.03);
+}
+
+/* Barra rápida al pasar el cursor */
+.erdc-gc-hover-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.erdc-gc-card:hover .erdc-gc-hover-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.erdc-gc-quick-add {
+  background-color: #a51c30;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.erdc-gc-quick-add:hover {
+  background-color: #841525;
+}
+
+/* Textos inferiores centrados */
+.erdc-gc-info {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.erdc-gc-card-title {
+  margin: 0 0 6px 0;
+  color: #a51c30;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.erdc-gc-card-price {
+  margin: 0;
+  color: #111111;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Fallback CSS si aún no se copiaron las imágenes en public/images/ */
+.erdc-gc-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.erdc-gc-watermark {
+  position: absolute;
+  font-size: 62px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.08);
+  letter-spacing: 4px;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+}
+
+.erdc-gc-mini-card {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  height: 78%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  background-color: #111111;
+}
+
+.erdc-gc-mini-photo {
+  flex: 1.15;
+  background-image: url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.erdc-gc-mini-bottom {
+  flex: 1;
+  padding: 12px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.erdc-gc-mini-toprow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.erdc-gc-mini-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.erdc-gc-mini-brand {
+  font-size: 7px;
+  font-weight: 800;
+  text-align: right;
+  max-width: 68px;
+  line-height: 1.15;
+}
+
+.erdc-gc-mini-amount {
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.erdc-gc-mini-url {
+  font-size: 7px;
+  letter-spacing: 0.8px;
+  text-align: center;
+  opacity: 0.88;
+}
+
+/* 3. MODAL DE DETALLE */
+.erdc-gc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  z-index: 3500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.erdc-gc-modal {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.erdc-gc-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #71717a;
+  cursor: pointer;
+}
+
+.erdc-gc-modal-close:hover {
+  color: #a51c30;
+}
+
+.erdc-gc-modal-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.erdc-gc-modal-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.erdc-gc-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #a51c30;
+  background-color: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.erdc-gc-modal-title {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #111111;
+}
+
+.erdc-gc-modal-price {
+  font-size: 24px;
+  font-weight: 900;
+  color: #a51c30;
+  margin-bottom: 14px;
+}
+
+.erdc-gc-modal-desc {
+  margin: 0 0 14px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3f3f46;
+}
+
+.erdc-gc-rules {
+  margin: 0 0 22px 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+.erdc-gc-rules li {
+  margin-bottom: 6px;
+}
+
+.erdc-gc-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.erdc-gc-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.erdc-gc-qty button {
+  width: 36px;
+  height: 42px;
+  background-color: #f4f4f5;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.erdc-gc-qty span {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.erdc-gc-btn-primary {
+  flex: 1;
+  min-width: 190px;
+  height: 44px;
+  background-color: #a51c30;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.erdc-gc-btn-primary:hover {
+  background-color: #841525;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .erdc-gc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .erdc-gc-modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .erdc-gc-modal-media {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .erdc-gc-title {
+    font-size: 28px;
+  }
+  .erdc-gc-grid {
+    grid-template-columns: 1fr;
+  }
+}

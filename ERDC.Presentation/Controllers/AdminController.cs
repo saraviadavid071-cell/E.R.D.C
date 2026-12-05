@@ -44,7 +44,7 @@ namespace ERDC.Presentation.Controllers
                     await _context.Database.ExecuteSqlInterpolatedAsync(
                         $"UPDATE categorias SET subcategorias_lista = {subs}, activo = 1 WHERE id_categoria = {nueva.IdCategoria}");
 
-                    return Ok(new { mensaje = "Categoría creada en SQL Server.", idCategoria = nueva.IdCategoria, nombre = nueva.Nombre });
+                    return Ok(new { mensaje = "Categoría creada correctamente.", idCategoria = nueva.IdCategoria, nombre = nueva.Nombre });
                 }
                 else
                 {
@@ -53,7 +53,7 @@ namespace ERDC.Presentation.Controllers
                         await _context.Database.ExecuteSqlInterpolatedAsync(
                             $"UPDATE categorias SET subcategorias_lista = {dto.SubcategoriasLista.Trim()} WHERE id_categoria = {existente.IdCategoria}");
                     }
-                    return Ok(new { mensaje = "Categoría actualizada en SQL Server.", idCategoria = existente.IdCategoria, nombre = existente.Nombre });
+                    return Ok(new { mensaje = "Categoría actualizada correctamente.", idCategoria = existente.IdCategoria, nombre = existente.Nombre });
                 }
             }
             catch (Exception ex)
@@ -79,7 +79,7 @@ namespace ERDC.Presentation.Controllers
                 await _context.Database.ExecuteSqlInterpolatedAsync(
                     $"UPDATE categorias SET nombre = {nombreLimpio}, descripcion = {descLimpia}, subcategorias_lista = {subsLimpias} WHERE id_categoria = {idCat}");
 
-                return Ok(new { mensaje = $"Categoría '{nombreLimpio}' actualizada en SQL Server.", idCategoria = idCat });
+                return Ok(new { mensaje = $"Categoría '{nombreLimpio}' actualizada correctamente.", idCategoria = idCat });
             }
             catch (Exception ex)
             {
@@ -200,7 +200,7 @@ namespace ERDC.Presentation.Controllers
                 await _context.Database.ExecuteSqlInterpolatedAsync(
                     $"UPDATE productos SET id_categoria = {idDestino}, subcategoria = {nuevoLimpio} WHERE id_categoria = {dto.IdCategoriaOrigen} AND LOWER(subcategoria) = LOWER({origLimpio})");
 
-                return Ok(new { mensaje = $"Subcategoría actualizada a '{nuevoLimpio}' en SQL Server." });
+                return Ok(new { mensaje = $"Subcategoría actualizada a '{nuevoLimpio}' correctamente." });
             }
             catch (Exception ex)
             {
@@ -278,7 +278,7 @@ namespace ERDC.Presentation.Controllers
                 var skuLimpio = dto.Sku.Trim().ToUpper();
                 var existeSku = await _context.Productos.AnyAsync(p => p.Sku == skuLimpio);
                 if (existeSku)
-                    return BadRequest(new { mensaje = $"El código SKU '{skuLimpio}' ya existe en SQL Server." });
+                    return BadRequest(new { mensaje = $"El código SKU '{skuLimpio}' ya existe en el catálogo." });
 
                 int idCatFinal = dto.IdCategoria > 0 ? dto.IdCategoria : 1;
 
@@ -326,7 +326,7 @@ namespace ERDC.Presentation.Controllers
 
                 return Ok(new
                 {
-                    mensaje = "Producto guardado en SQL Server.",
+                    mensaje = "Producto guardado correctamente.",
                     idProducto = nuevoProducto.IdProducto,
                     sku = nuevoProducto.Sku
                 });
@@ -334,7 +334,7 @@ namespace ERDC.Presentation.Controllers
             catch (Exception ex)
             {
                 var detalle = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-                return StatusCode(500, new { mensaje = "Error al guardar en SQL Server: " + detalle });
+                return StatusCode(500, new { mensaje = "Error al guardar el producto: " + detalle });
             }
         }
 
@@ -374,7 +374,7 @@ namespace ERDC.Presentation.Controllers
 
                 return Ok(new
                 {
-                    mensaje = $"Producto '{nombreLimpio}' actualizado correctamente en SQL Server.",
+                    mensaje = $"Producto '{nombreLimpio}' actualizado correctamente.",
                     idProducto = idProd
                 });
             }
@@ -601,7 +601,7 @@ namespace ERDC.Presentation.Controllers
 
                 return Ok(new
                 {
-                    mensaje = "Orden procesada correctamente en SQL Server.",
+                    mensaje = "Orden procesada correctamente.",
                     idPedido = nuevoPedido.IdPedido,
                     numeroCorrelativoCliente,
                     montoTotal = nuevoPedido.MontoTotal
@@ -632,7 +632,7 @@ namespace ERDC.Presentation.Controllers
                 }
 
                 await _context.SaveChangesAsync();
-                return Ok(new { mensaje = "Stock actualizado en SQL Server.", idProducto, nuevoStock = inventario.Stock });
+                return Ok(new { mensaje = "Stock actualizado correctamente.", idProducto, nuevoStock = inventario.Stock });
             }
             catch (Exception ex)
             {
